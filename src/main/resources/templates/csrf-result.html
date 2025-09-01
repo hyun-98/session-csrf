@@ -1,0 +1,75 @@
+<!-- templates/csrf-result.html -->
+<!DOCTYPE html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>CSRF 테스트 결과</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #4CAF50 0%, #45a049 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 0;
+        }
+        .result-container {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            text-align: center;
+            max-width: 500px;
+        }
+        .success {
+            color: #4CAF50;
+            font-size: 48px;
+            margin-bottom: 20px;
+        }
+        .message {
+            font-size: 18px;
+            margin-bottom: 30px;
+            color: #333;
+        }
+        .btn {
+            display: inline-block;
+            padding: 12px 24px;
+            background: #4CAF50;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            transition: background 0.3s;
+        }
+        .btn:hover {
+            background: #45a049;
+        }
+        .technical-info {
+            background: #f5f5f5;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 20px;
+            font-size: 14px;
+            color: #666;
+            text-align: left;
+        }
+    </style>
+</head>
+<body>
+<div class="result-container">
+    <div class="success">✅</div>
+    <div class="message" th:text="${message}">CSRF 테스트 성공</div>
+
+    <div class="technical-info">
+        <strong>CSRF 보호 동작 원리:</strong><br>
+        1. 폼 로드 시 서버가 CSRF 토큰 생성<br>
+        2. 토큰이 폼의 숨겨진 필드에 자동 포함<br>
+        3. 요청 시 토큰을 함께 전송<br>
+        4. 서버에서 토큰 유효성 검증<br>
+        5. 유효한 토큰일 때만 요청 처리
+    </div>
+
+    <a href="/if-required/dashboard" class="btn">대시보드로 돌아가기</a>
+</div>
+</body>
+</html>
